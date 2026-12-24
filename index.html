@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>천둥호랑이의 스초생 대모험</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="birthday-page">
+
+        <!-- 게임 화면 -->
+        <section class="game-screen">
+
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- 게임 상단 정보 -->
+            <div class="game-header">
+                <span>STRAWBERRY QUEST</span>
+                <span id="stage">STAGE 01</span>
+            </div>
+
+            <!-- 실시간 날씨 정보 -->
+            <div class="weather-info">
+
+                <span id="weatherIcon">☀️</span>
+
+                <span id="weatherTemperature">--°C</span>
+
+                <span id="weatherText">날씨 확인 중...</span>
+
+            </div>
+
+            <!-- 디데이 -->
+            <div class="dday-area">
+                <h1 id="dday">D-5</h1>
+                <p id="questMessage">
+                    스초생을 찾아 모험 중...
+                </p>
+            </div>
+
+        </section>
+
+        <!-- 딸기 수집 및 먹이 주기 -->
+        <section class="inventory-section">
+
+            <div class="inventory-top">
+
+                <div class="strawberry-count">
+                    🍓 × <span id="berryCount">0</span>
+                </div>
+
+            </div>
+
+            <div class="hunger-info">
+                <span>천둥호랑이 포만감</span>
+                <span id="hungerText">30%</span>
+            </div>
+
+            <div class="hunger-bar">
+                <div id="hungerFill"></div>
+            </div>
+
+            <p id="feedMessage">
+                떨어지는 딸기를 터치해봐!
+            </p>
+
+        </section>
+
+        <!-- 커피 내기 미니게임 -->
+        <section class="coffee-section">
+
+            <p class="coffee-title">
+                ☕ 오늘의 커피 내기
+            </p>
+
+            <div id="coffeeResult">
+                누가 커피를 살까?
+            </div>
+
+            <button id="coffeeButton">
+                커피 내기 ㄱㄱ
+            </button>
+
+            <div class="coffee-record">
+
+                <div>
+                    <p>벼락고양이</p>
+                    <span id="catCoffeeCount">0</span>잔
+                </div>
+
+                <div class="coffee-vs">VS</div>
+
+                <div>
+                    <p>천둥호랑이</p>
+                    <span id="tigerCoffeeCount">0</span>잔
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 카운트다운 영역 -->
+        <section class="countdown-section">
+
+            <p id="distance">스초생까지 남은 거리</p>
+
+            <!-- 진행률 -->
+            <div class="progress-bar" id="progressBar"></div>
+
+            <p id="progressText">0.0000% 도착</p>
+
+            <!-- 남은 시간 -->
+            <div class="countdown">
+
+                <div class="time-unit">
+                    <span id="days">00</span>
+                    <small>일</small>
+                </div>
+
+                <span class="separator">:</span>
+
+                <div class="time-unit">
+                    <span id="hours">00</span>
+                    <small>시</small>
+                </div>
+
+                <span class="separator">:</span>
+
+                <div class="time-unit">
+                    <span id="minutes">00</span>
+                    <small>분</small>
+                </div>
+
+                <span class="separator">:</span>
+
+                <div class="time-unit">
+                    <span id="seconds">00</span>
+                    <small>초</small>
+                </div>
+
+            </div>
+
+            <p class="birthday-date">
+                12월 29일 (화) 00:00
+            </p>
+
+            <p class="terminal-message">
+                > birthday_event.status = "pending";
+            </p>
+
+        </section>
+
+        <!-- 생일 당일 촛불 이벤트 -->
+        <section id="birthdayEvent" hidden>
+
+            <p id="candleMessage">
+                소원을 빌어주세요!
+            </p>
+
+            <button id="blowButton">
+                🎂 초 불기
+            </button>
+
+        </section>
+
+        <!-- 생일 축하 메시지 -->
+        <div id="birthdayGreeting" hidden>
+
+            <div class="greeting-content">
+
+                <p class="greeting-clear">
+                    ★ QUEST COMPLETE ★
+                </p>
+
+                <h2>HAPPY<br>BIRTHDAY!</h2>
+
+                <p class="greeting-message">
+                    천둥호랑이 생일 축하해!
+                </p>
+
+                <p class="greeting-item">
+                    🍓 스초생 획득 완료!
+                </p>
+
+                <button id="closeGreeting">
+                    확인
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

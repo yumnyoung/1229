@@ -1,0 +1,657 @@
+
+/* 기본 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #151724;
+    min-height: 100dvh;
+    font-family: sans-serif;
+    overflow-x: hidden;
+}
+
+/* 전체 페이지 */
+.birthday-page {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100dvh;
+    margin: 0 auto;
+}
+
+/* 게임 화면 */
+.game-screen {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* 픽셀 그래픽을 선명하게 유지 */
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* 픽셀 폰트 */
+@font-face {
+    font-family: 'DungGeunMo';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff')
+        format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: 'DungGeunMo', monospace;
+    color: #ffffff;
+}
+
+/* 게임 상단 정보 */
+.game-header {
+    position: absolute;
+    top: 20px;
+    left: 16px;
+    right: 16px;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 13px;
+    color: #e0fff5;
+    text-shadow: 2px 2px #467b9a;
+}
+
+/* 디데이 영역 */
+.dday-area {
+    position: absolute;
+    top: 18%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.dday-area h1 {
+    font-size: clamp(64px, 20vw, 100px);
+    font-weight: normal;
+    line-height: 1.1;
+
+    color: #ffffff;
+    text-shadow: 5px 5px #36cda2;
+}
+
+.dday-area p {
+    margin-top: 15px;
+    font-size: 17px;
+    color: #ffffff;
+    text-shadow: 2px 2px #467b9a;
+}
+
+/* 카운트다운 영역 */
+.countdown-section {
+    padding: 24px 20px 35px;
+    text-align: center;
+    background: #151724;
+}
+
+#distance {
+    font-size: 16px;
+    color: #a7c3c4;
+}
+
+/* 픽셀 진행률 바 */
+.progress-bar {
+    display: flex;
+    gap: 3px;
+
+    height: 23px;
+    padding: 3px;
+    margin: 22px 0 14px;
+
+    border: 2px solid #76ffd0;
+}
+
+/* 진행률 한 칸 */
+.progress-cell {
+    flex: 1;
+    background: transparent;
+}
+
+/* 채워진 칸 */
+.progress-cell.active {
+    background: #76ffd0;
+}
+
+#progressText {
+    color: #a7c3c4;
+    font-size: 14px;
+}
+
+/* 남은 시간 */
+.countdown {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5px;
+
+    margin-top: 38px;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.time-unit span,
+.separator {
+    font-size: clamp(28px, 9vw, 44px);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-unit small {
+    font-size: 13px;
+    color: #a7c3c4;
+}
+
+/* 생일 날짜 */
+.birthday-date {
+    margin-top: 38px;
+    font-size: 17px;
+    color: #ffda82;
+}
+
+/* 개발자 감성 문구 */
+.terminal-message {
+    margin-top: 28px;
+    font-size: 11px;
+    color: #76ffd0;
+    opacity: 0.65;
+}
+
+/* 캐릭터 터치 설정 */
+#gameCanvas {
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 상단 정보가 캐릭터 터치를 방해하지 않도록 설정 */
+.game-header,
+.dday-area {
+    pointer-events: none;
+}
+
+.countdown-section {
+    padding: 16px 20px 20px;
+}
+
+.countdown {
+    margin-top: 24px;
+}
+
+.birthday-date {
+    margin-top: 24px;
+}
+
+.terminal-message {
+    margin-top: 16px;
+}
+
+
+/* 딸기 보관함 */
+.inventory-section {
+    margin: 0 16px;
+    padding: 14px;
+    border: 2px solid #3B4354;
+    background: #202433;
+}
+
+.inventory-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.strawberry-count {
+    color: #FF9B9B;
+    font-size: 20px;
+}
+
+#feedButton {
+    padding: 9px 12px;
+    background: #F58C98;
+    border: 0;
+    box-shadow: 0 3px #A34C5C;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: #40252B;
+    cursor: pointer;
+}
+
+#feedButton:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+#feedButton:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.hunger-info {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 18px;
+
+    font-size: 12px;
+    color: #FFCF9B;
+}
+
+.hunger-bar {
+    height: 12px;
+    margin-top: 8px;
+    padding: 2px;
+
+    border: 1px solid #FFCF9B;
+}
+
+#hungerFill {
+    width: 30%;
+    height: 100%;
+    background: #FFB66D;
+    transition: width 0.3s;
+}
+
+#feedMessage {
+    margin-top: 12px;
+    font-size: 11px;
+    text-align: center;
+    color: #A7C3C4;
+}
+
+.inventory-top {
+    justify-content: center;
+}
+
+.strawberry-count {
+    font-size: 22px;
+}
+
+.hunger-info {
+    margin-top: 12px;
+}
+
+/* 실시간 날씨 정보 */
+.weather-info {
+    position: absolute;
+
+    top: 45px;
+    left: 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 8px;
+
+    background: rgba(20, 30, 45, 0.3);
+
+    font-size: 11px;
+    color: #FFFFFF;
+
+    pointer-events: none;
+}
+
+#weatherIcon {
+    font-size: 14px;
+}
+
+/* 날씨 정보 표시 숨기기 */
+.weather-info {
+    display: none;
+}
+
+/* 커피 내기 미니게임 */
+.coffee-section {
+    margin: 12px 16px 0;
+    padding: 16px;
+
+    border: 2px solid #59483E;
+    background: #25232C;
+
+    text-align: center;
+}
+
+.coffee-title {
+    color: #E8BE98;
+    font-size: 14px;
+}
+
+#coffeeResult {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 44px;
+    margin: 12px 0;
+
+    background: #191922;
+    border: 1px solid #59483E;
+
+    color: #FFD5A8;
+    font-size: 18px;
+}
+
+#coffeeButton {
+    padding: 10px 24px;
+
+    background: #D5A17A;
+    border: none;
+    box-shadow: 0 3px #8C6048;
+
+    color: #402C23;
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+#coffeeButton:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+#coffeeButton:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.coffee-record {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    margin-top: 20px;
+
+    font-size: 14px;
+    color: #FFFFFF;
+}
+
+.coffee-record p {
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #C6B5AA;
+}
+
+.coffee-record span {
+    font-size: 22px;
+    color: #FFD5A8;
+}
+
+.coffee-vs {
+    color: #806C60;
+    font-size: 13px;
+}
+
+/* 생일 축하 화면 */
+#birthdayGreeting[hidden] {
+    display: none;
+}
+
+#birthdayGreeting {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+
+    background: rgba(15, 17, 30, 0.92);
+
+    z-index: 1000;
+
+    overflow: hidden;
+}
+
+/* 축하 메시지 */
+.greeting-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+
+    text-align: center;
+
+    z-index: 2;
+
+    animation: greetingAppear 0.8s ease-out;
+}
+
+.greeting-clear {
+    font-size: 14px;
+    color: #76FFD0;
+    letter-spacing: 2px;
+}
+
+.greeting-content h2 {
+    margin: 24px 0;
+
+    font-size: clamp(42px, 12vw, 64px);
+    font-weight: normal;
+    line-height: 1.2;
+
+    color: #FFD568;
+
+    text-shadow: 4px 4px #A86B40;
+}
+
+.greeting-message {
+    font-size: 22px;
+    color: #FFFFFF;
+}
+
+.greeting-item {
+    margin-top: 24px;
+
+    font-size: 14px;
+    color: #FF9BAB;
+}
+
+#closeGreeting {
+    margin-top: 40px;
+    padding: 12px 36px;
+
+    border: 2px solid #76FFD0;
+    background: transparent;
+
+    color: #76FFD0;
+    font-family: inherit;
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+/* 메시지 등장 효과 */
+@keyframes greetingAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 축하 폭죽 조각 */
+.greeting-confetti {
+    position: absolute;
+
+    top: -20px;
+
+    width: 7px;
+    height: 12px;
+
+    pointer-events: none;
+
+    animation: greetingFall linear forwards;
+}
+
+@keyframes greetingFall {
+
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+/* 생일 당일 이벤트 */
+#birthdayEvent[hidden] {
+    display: none;
+}
+
+#birthdayEvent {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+#candleMessage {
+    color: #FFD568;
+    font-size: 16px;
+}
+
+#blowButton {
+    margin-top: 24px;
+    padding: 14px 32px;
+
+    background: #FF9BAB;
+    border: none;
+    box-shadow: 0 4px #A34C5C;
+
+    color: #40252B;
+    font-family: inherit;
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+#blowButton:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+#blowButton:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* 모바일 화면 공통 설정 */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    /* 픽셀 그래픽 선명하게 유지 */
+    image-rendering: pixelated;
+
+    /* 딸기 터치 시 불필요한 확대 방지 */
+    touch-action: manipulation;
+}
+
+button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 모바일 전용 스타일 */
+@media screen and (max-width: 480px) {
+
+    .birthday-page {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .game-screen {
+        width: 100%;
+    }
+
+    .dday-area h1 {
+        font-size: clamp(48px, 16vw, 76px);
+    }
+
+    #questMessage {
+        font-size: 14px;
+    }
+
+    .game-header {
+        font-size: 11px;
+    }
+
+    .inventory-section,
+    .coffee-section {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    .countdown-section {
+        padding: 20px 12px;
+    }
+
+    .countdown {
+        gap: 6px;
+    }
+
+    .time-unit span {
+        font-size: clamp(24px, 8vw, 36px);
+    }
+
+    .terminal-message {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    #coffeeButton,
+    #blowButton,
+    #closeGreeting {
+        min-height: 44px;
+    }
+
+    .greeting-message {
+        font-size: 20px;
+    }
+}
+
+/* 딸기 수집 및 커피 내기 화면 숨기기 */
+.inventory-section,
+.coffee-section {
+    display: none !important;
+}
