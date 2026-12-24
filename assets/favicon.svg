@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 16 16"
+     shape-rendering="crispEdges">
+
+    <!-- 호랑이 외곽선 -->
+    <path fill="#1B1B1B"
+          d="M1 2H5V4H11V2H15V5H16V10H15V12H13V13H3V12H1V10H0V5H1Z"/>
+
+    <!-- 주황색 얼굴 -->
+    <path fill="#FF9B3D"
+          d="M2 3H4V5H12V3H14V6H15V10H13V12H3V10H1V6H2Z"/>
+
+    <!-- 분홍색 귀 -->
+    <path fill="#FF8DAA"
+          d="M3 3H4V5H3Z M12 3H13V5H12Z"/>
+
+    <!-- 호랑이 줄무늬 -->
+    <path fill="#1B1B1B"
+          d="M5 5H6V7H5Z M7 5H9V7H7Z
+             M10 5H11V7H10Z
+             M1 7H3V8H1Z M13 7H15V8H13Z"/>
+
+    <!-- 눈 -->
+    <path fill="#1B1B1B"
+          d="M3 8H6V9H3Z M10 8H13V9H10Z"/>
+
+    <!-- 흰색 입 주변 -->
+    <path fill="#FFF7E9"
+          d="M4 9H12V11H11V12H5V11H4Z"/>
+
+    <!-- 코 -->
+    <rect x="7" y="9" width="2" height="1"
+          fill="#1B1B1B"/>
+
+    <!-- 입 -->
+    <rect x="7" y="11" width="2" height="1"
+          fill="#FF8DAA"/>
+
+</svg>

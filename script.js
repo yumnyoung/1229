@@ -863,6 +863,66 @@ function drawDailyLandscape(elapsed, theme) {
     }
 }
 
+// 별똥별 상태
+let shootingStar = null;
+let nextShootingStar = 0;
+
+// 별똥별 그리기
+function drawShootingStar(elapsed) {
+
+    // 별똥별 생성
+    if (!shootingStar && elapsed >= nextShootingStar) {
+
+        shootingStar = {
+            x: 180 + Math.random() * 150,
+            y: 20 + Math.random() * 60,
+            start: elapsed
+        };
+    }
+
+    if (!shootingStar) return;
+
+    const progress =
+        (elapsed - shootingStar.start) / 1200;
+
+    // 별똥별이 사라지면 다음 등장 시간 설정
+    if (progress >= 1) {
+
+        shootingStar = null;
+
+        nextShootingStar =
+            elapsed + 12000 + Math.random() * 13000;
+
+        return;
+    }
+
+    const x = shootingStar.x - progress * 160;
+    const y = shootingStar.y + progress * 80;
+
+    ctx.save();
+
+    // 별똥별 꼬리
+    for (let i = 16; i >= 0; i--) {
+
+        ctx.globalAlpha =
+            (1 - i / 17) * Math.sin(progress * Math.PI);
+
+        ctx.fillStyle =
+            i < 3 ? "#FFF5C9" : "#A3C7FF";
+
+        const size = i < 3 ? 4 : 2;
+
+        ctx.fillRect(
+            Math.floor(x + i * 4),
+            Math.floor(y - i * 2),
+            size,
+            size
+        );
+    }
+
+    ctx.restore();
+}
+
 // 배경 그리기
 function drawBackground(elapsed = 0) {
 
@@ -888,6 +948,9 @@ function drawBackground(elapsed = 0) {
 
     // 해, 달, 별
     drawSunAndMoon(period, theme, elapsed);
+
+    // 밤하늘 별똥별
+    drawShootingStar(elapsed);
 
     // 움직이는 구름
     const cloudOffset = (elapsed / 100) % 440;
@@ -1863,6 +1926,109 @@ function drawCandle(x, y, elapsed) {
     ctx.restore();
 }
 
+// 효과음 재생 환경
+let audioContext = null;
+
+function initAudio() {
+
+    if (!audioContext) {
+        audioContext = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+}
+
+// 촛불 끄는 바람 소리
+function playBlowSound() {
+
+    initAudio();
+
+    const duration = 0.6;
+
+    const buffer = audioContext.createBuffer(
+        1,
+        audioContext.sampleRate * duration,
+        audioContext.sampleRate
+    );
+
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < data.length; i++) {
+        data[i] = Math.random() * 2 - 1;
+    }
+
+    const source = audioContext.createBufferSource();
+    source.buffer = buffer;
+
+    const filter = audioContext.createBiquadFilter();
+
+    filter.type = "lowpass";
+    filter.frequency.value = 900;
+
+    const gain = audioContext.createGain();
+    const now = audioContext.currentTime;
+
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.15, now + 0.1);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001, now + duration
+    );
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioContext.destination);
+
+    source.start();
+    source.stop(now + duration);
+}
+
+// 퀘스트 완료 효과음
+function playClearSound() {
+
+    initAudio();
+
+    const notes = [
+        523.25,
+        659.25,
+        783.99,
+        1046.50
+    ];
+
+    const now = audioContext.currentTime;
+
+    notes.forEach((frequency, index) => {
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const gain = audioContext.createGain();
+
+        const start = now + index * 0.13;
+        const duration = index === 3 ? 0.4 : 0.12;
+
+        oscillator.type = "triangle";
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(0.08, start);
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            start + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(start);
+        oscillator.stop(start + duration);
+    });
+}
+
 // 생일 당일 특별 화면
 function drawBirthdayScene(elapsed) {
 
@@ -1895,9 +2061,12 @@ function drawBirthdayScene(elapsed) {
         5
     );
 
+    // 천둥호랑이 생일 고깔모자
+    drawPartyHat(253, 281, 4);
+
     // 이름표
     drawNameTag("벼락고양이", 75, 325);
-    drawNameTag("천둥호랑이", 275, 310);
+    drawNameTag("천둥호랑이", 275, 270);
 
     // 벼락고양이 축하 말풍선
     if (candleLit) {
@@ -1916,6 +2085,83 @@ function drawBirthdayScene(elapsed) {
             305
         );
     }
+}
+
+// 크리스마스 산타 모자
+function drawSantaHat(x, y, scale) {
+
+    const hat = [
+        ".....RRRR...",
+        "...RRRRRRR..",
+        "..RRRRRRRRW.",
+        ".RRRRRRRRWWW",
+        ".RRRRRRR..W.",
+        "WWWWWWWWW...",
+        "WWWWWWWWW..."
+    ];
+
+    const colors = {
+        R: "#E84B55",
+        W: "#FFF7E9"
+    };
+
+    hat.forEach((row, rowIndex) => {
+
+        [...row].forEach((pixel, colIndex) => {
+
+            if (pixel === ".") return;
+
+            ctx.fillStyle = colors[pixel];
+
+            ctx.fillRect(
+                x + colIndex * scale,
+                y + rowIndex * scale,
+                scale,
+                scale
+            );
+        });
+    });
+}
+
+// 생일 고깔모자
+function drawPartyHat(x, y, scale) {
+
+    const hat = [
+        "....YYY....",
+        "....YYY....",
+        ".....P.....",
+        "....PPP....",
+        "....PWP....",
+        "...PPWPP...",
+        "...PPPPP...",
+        "..PWPPPWP..",
+        "..PPPPPPP..",
+        ".PPPPWPPPP.",
+        "WWWWWWWWWWW"
+    ];
+
+    const colors = {
+        P: "#FF8DAA",
+        Y: "#FFD568",
+        W: "#FFF7E9"
+    };
+
+    hat.forEach((row, rowIndex) => {
+
+        [...row].forEach((pixel, colIndex) => {
+
+            if (pixel === ".") return;
+
+            ctx.fillStyle = colors[pixel];
+
+            ctx.fillRect(
+                x + colIndex * scale,
+                y + rowIndex * scale,
+                scale,
+                scale
+            );
+        });
+    });
 }
 
 // 전체 게임 화면 그리기
@@ -1995,6 +2241,24 @@ function drawScene(timestamp) {
         positions.tiger.y + tigerBounce,
         5
     );
+
+    // 12월 25일 크리스마스 특별 의상
+    if (getLandscape() === "christmas") {
+
+        // 벼락고양이 산타 모자
+        drawSantaHat(
+            positions.cat.x + 12,
+            positions.cat.y + catBounce - 24,
+            4
+        );
+
+        // 천둥호랑이 산타 모자
+        drawSantaHat(
+            positions.tiger.x + 15,
+            positions.tiger.y + tigerBounce - 30,
+            5
+        );
+    }
 
     // 벼락고양이 이름표
     drawNameTag(
@@ -2439,6 +2703,9 @@ updateCoffeeRecord();
 // 생일 축하 메시지 표시
 function showBirthdayGreeting() {
 
+    // 퀘스트 완료 효과음
+    playClearSound();
+
     const greeting =
         document.getElementById("birthdayGreeting");
 
@@ -2503,28 +2770,46 @@ document.getElementById("closeGreeting")
 
 // 촛불 끄기 이벤트
 document.getElementById("blowButton")
-    .addEventListener("click", () => {
+    .addEventListener("click", function () {
 
-        if (!isBirthday() || !candleLit) return;
+        if (!isBirthday()) return;
 
-        // 촛불 끄기
+        // 초가 꺼져 있으면 다시 켜기
+        if (!candleLit) {
+
+            candleLit = true;
+            candleBlownAt = null;
+
+            this.textContent = "🎂 초 불기";
+
+            document.getElementById("candleMessage")
+                .textContent = "소원을 빌어주세요!";
+
+            return;
+        }
+
+        // 초 끄기
         candleLit = false;
         candleBlownAt = Date.now();
 
-        // 버튼 비활성화
-        document.getElementById("blowButton")
-            .disabled = true;
-
-        document.getElementById("blowButton")
-            .textContent = "소원 빌기 완료!";
+        // 연출 중에는 중복 클릭 방지
+        this.disabled = true;
+        this.textContent = "소원 빌기 완료!";
 
         document.getElementById("candleMessage")
             .textContent = "생일 축하해!";
 
-        // 2초 뒤 축하 메시지 표시
+        // 촛불 끄기 효과음
+        playBlowSound();
+
+        // 2초 뒤 축하 화면 표시
         setTimeout(() => {
 
             showBirthdayGreeting();
+
+            // 다시 초를 켤 수 있도록 변경
+            this.disabled = false;
+            this.textContent = "🕯️ 초 다시 켜기";
 
         }, 2000);
     });
